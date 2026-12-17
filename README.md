@@ -1,86 +1,116 @@
 # Student Result Management System
 
-A simple menu-driven Student Result Management System developed using Python. This project allows users to add student records, view marks, and check examination results.
+A Python-based desktop application for managing students, subjects, academic marks, results, and performance analytics.
 
 ## Features
 
-- **Add Student:** Enter student names and their marks.
-- **View Students:** Display all registered students and their marks.
-- **Check Results:** Check whether a student has passed or failed.
-- **Pass/Fail Calculation:** Students scoring 40 or above are considered PASS.
-- **Interactive Menu:** Simple command-line interface.
+- Student Management: Add, view, search, update, and delete student records.
+- Subject Management: Create and manage subjects with configurable maximum marks.
+- Results Management: Enter and update subject-wise marks.
+- Automatic Result Calculation: Calculate totals, percentages, grades, and pass/fail status.
+- Dashboard Analytics: View student statistics and performance charts.
+- PDF Report Cards: Generate individual student report cards.
+- SQLite Database: Store records persistently.
+- Input Validation: Handle invalid entries and duplicate records.
 
 ## Technologies Used
 
-- Python 3
-- Dictionaries
-- Conditional Statements
-- Loops
-- User Input and Output
+- Python
+- CustomTkinter
+- SQLite
+- Matplotlib
+- ReportLab
+- unittest
+- Git and GitHub
 
 ## Project Structure
 
 ```text
 student-result-management-system/
-│
+├── database/
+├── gui/
+├── reports/
+├── services/
+├── tests/
 ├── student_result_manager.py
+├── test_database.py
+├── test_pdf_generator.py
+├── test_result_service.py
+├── test_student_service.py
 ├── README.md
 └── .gitignore
 ```
 
-## How to Run
+## Installation
 
-1. Clone this repository:
+1. Clone the repository:
 
 ```bash
 git clone https://github.com/JayaPrakash61/student-result-management-system.git
 ```
 
-2. Navigate to the project directory:
+2. Navigate into the project:
 
 ```bash
 cd student-result-management-system
 ```
 
-3. Run the Python program:
+3. Create a virtual environment:
 
 ```bash
-python student_result_manager.py
+python -m venv venv
 ```
 
-## Application Menu
+4. Activate it on Windows:
 
-```text
-Student Result Management System
-1. Add Student
-2. View Student
-3. Check Result
-4. Exit
+```powershell
+.\venv\Scripts\Activate.ps1
 ```
 
-## Result Criteria
+5. Install dependencies:
 
-| Marks        | Result |
-| ------------ | ------ |
-| 40 and above | PASS   |
-| Below 40     | FAIL   |
+```bash
+pip install customtkinter matplotlib reportlab
+```
 
-## Current Limitations
+## Run the Application
 
-- Student records are stored temporarily in memory.
-- Records are lost when the program exits.
-- Each student is identified by their name.
+Initialize the database:
+
+```bash
+python database/db_manager.py
+```
+
+Launch the desktop application:
+
+```bash
+python -m gui.dashboard
+```
+
+## Run Automated Tests
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+## Database
+
+The application uses SQLite to store student records, subjects, and marks.
+
+The database file is created locally and is excluded from Git tracking.
+
+## Testing
+
+The current automated test suite contains 7 tests, all passing.
 
 ## Future Improvements
 
-- Database integration for permanent storage.
-- Input validation for marks.
-- Student ID generation.
-- Search and update student records.
-- Graphical User Interface (GUI).
+- User authentication and role-based access.
+- Export reports for multiple students.
+- Improved dashboard visualizations.
+- Database backup and restore.
+- Application packaging for Windows.
 
 ## Author
 
-**JayaPrakash61**
-
-GitHub: https://github.com/JayaPrakash61
+Developed as a Python desktop application project.

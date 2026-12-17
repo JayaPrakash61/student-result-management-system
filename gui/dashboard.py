@@ -1,6 +1,7 @@
 from matplotlib.figure import Figure
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from database.db_manager import get_connection
+from gui.theme import COLORS, FONTS, RADIUS, apply_theme
 
 import customtkinter as ctk
 import tkinter as tk
@@ -32,8 +33,10 @@ from services.result_service import (
 
 
 # Appearance settings
-ctk.set_appearance_mode("dark")
-ctk.set_default_color_theme("blue")
+ctk.set_appearance_mode("light")
+apply_theme()
+
+from gui.theme import COLORS, FONTS, RADIUS
 
 
 class StudentManagementApp(ctk.CTk):
@@ -44,6 +47,7 @@ class StudentManagementApp(ctk.CTk):
         self.title("Student Result Management System")
         self.geometry("1150x750")
         self.minsize(950, 650)
+        self.configure(fg_color=COLORS["background"])
 
         self.grid_columnconfigure(1, weight=1)
         self.grid_rowconfigure(0, weight=1)
@@ -55,17 +59,28 @@ class StudentManagementApp(ctk.CTk):
 
     def create_sidebar(self):
 
+        
+# Floating warm glass-style sidebar
         self.sidebar = ctk.CTkFrame(
             self,
             width=220,
-            corner_radius=0
-        )
+            corner_radius=24,
+            fg_color=COLORS["sidebar"],
+            border_width=1,
+            border_color=COLORS["border"]
+            )
 
         self.sidebar.grid(
             row=0,
             column=0,
-            sticky="nsew"
-        )
+            sticky="nsew",
+            padx=(18, 10),
+            pady=18
+            )
+        
+
+        self.sidebar.grid_propagate(False)
+
 
         self.sidebar.grid_rowconfigure(6, weight=1)
 
